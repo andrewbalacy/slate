@@ -3,11 +3,6 @@ import { DEMO_LOGS } from "@/lib/demoLogs";
 
 export { DEMO_KEY };
 
-export function isDemoUrl(): boolean {
-  if (typeof window === "undefined") return false;
-  return new URLSearchParams(window.location.search).get("demo") === "true";
-}
-
 export function seedDemoLogsIfEmpty(): void {
   if (typeof window === "undefined") return;
   if (getLogs(DEMO_KEY).length === 0) {

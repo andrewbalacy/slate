@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { getLogs, DEMO_KEY } from "@/lib/slateStorage";
-import { isDemoUrl, seedDemoLogsIfEmpty } from "@/lib/demoMode";
+import { getLogs } from "@/lib/slateStorage";
+import { useDemoMode } from "@/lib/useDemoMode";
 import type { SlateLog } from "@/types/logs";
 import { useToast } from "@/components/shell/ToastProvider";
 import FocusMode, { type FocusData } from "@/components/shell/FocusMode";
@@ -31,6 +31,7 @@ export default function Home() {
   const [logs, setLogs] = useState<SlateLog[]>([]);
   const [focusData, setFocusData] = useState<FocusData | null>(null);
   const { toast } = useToast();
+  const { storageKey } = useDemoMode();
 
   useEffect(() => {
     const t1 = setTimeout(() => setPhase(1), 80);
@@ -40,9 +41,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (isDemoUrl()) seedDemoLogsIfEmpty();
-    setLogs(getLogs(isDemoUrl() ? DEMO_KEY : undefined));
-  }, []);
+    setLogs(getLogs(storageKey));
+  }, [storageKey]);
 
   const insights = useMemo(() => computeInsights(logs), [logs]);
   const healthScore = useMemo(() => computeHealthScore(logs), [logs]);

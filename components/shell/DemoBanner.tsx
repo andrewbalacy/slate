@@ -1,16 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { isDemoUrl, exitDemo } from "@/lib/demoMode";
+import { useDemoMode } from "@/lib/useDemoMode";
+import { exitDemo } from "@/lib/demoMode";
 
 export default function DemoBanner() {
-  const [isDemo, setIsDemo] = useState(false);
+  const { isDemo } = useDemoMode();
   const router = useRouter();
-
-  useEffect(() => {
-    setIsDemo(isDemoUrl());
-  }, []);
 
   if (!isDemo) return null;
 

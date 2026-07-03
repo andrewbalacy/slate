@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getLogs, DEMO_KEY } from "@/lib/slateStorage";
-import { isDemoUrl, seedDemoLogsIfEmpty } from "@/lib/demoMode";
+import { getLogs } from "@/lib/slateStorage";
+import { useDemoMode } from "@/lib/useDemoMode";
 import type { SlateLog } from "@/types/logs";
 import { computeRecommendationInsights } from "@/lib/recommendations";
 import { computeHealthScore } from "@/lib/insights";
@@ -115,11 +115,11 @@ const collecting = (
 
 export default function Logs() {
   const [logs, setLogs] = useState<SlateLog[]>([]);
+  const { storageKey } = useDemoMode();
 
   useEffect(() => {
-    if (isDemoUrl()) seedDemoLogsIfEmpty();
-    setLogs(getLogs(isDemoUrl() ? DEMO_KEY : undefined));
-  }, []);
+    setLogs(getLogs(storageKey));
+  }, [storageKey]);
 
   const review = computeReview(logs);
   const healthScore = computeHealthScore(logs);
