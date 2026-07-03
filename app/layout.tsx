@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import SystemClock from "@/components/shell/SystemClock";
 import CommandPalette from "@/components/shell/CommandPalette";
 import CursorAura from "@/components/shell/CursorAura";
@@ -37,9 +37,11 @@ export default function RootLayout({
         <ToastProvider>
           <CursorAura />
           <SystemClock />
-          <DemoBanner />
-          <CommandPalette />
-          <ViewTransition>{children}</ViewTransition>
+          <Suspense fallback={null}><DemoBanner /></Suspense>
+          <Suspense fallback={null}><CommandPalette /></Suspense>
+          <Suspense fallback={null}>
+            <ViewTransition>{children}</ViewTransition>
+          </Suspense>
         </ToastProvider>
       </body>
     </html>
