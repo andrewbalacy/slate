@@ -5,6 +5,7 @@ import SystemClock from "@/components/shell/SystemClock";
 import CommandPalette from "@/components/shell/CommandPalette";
 import CursorAura from "@/components/shell/CursorAura";
 import ToastProvider from "@/components/shell/ToastProvider";
+import DemoBanner from "@/components/shell/DemoBanner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,6 +37,7 @@ export default function RootLayout({
         <ToastProvider>
           <CursorAura />
           <SystemClock />
+          <DemoBanner />
           <CommandPalette />
           <ViewTransition>{children}</ViewTransition>
         </ToastProvider>

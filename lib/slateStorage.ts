@@ -1,45 +1,46 @@
 import type { SlateInput, SlatePlan } from "@/types/slate";
 import type { SlateLog } from "@/types/logs";
 
-const KEY = "slate_logs";
+export const REAL_KEY = "slate_logs";
+export const DEMO_KEY = "slate-demo-logs";
 
-export function getLogs(): SlateLog[] {
+export function getLogs(key = REAL_KEY): SlateLog[] {
   if (typeof window === "undefined") return [];
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "[]") as SlateLog[];
+    return JSON.parse(localStorage.getItem(key) ?? "[]") as SlateLog[];
   } catch {
     return [];
   }
 }
 
-function writeLogs(logs: SlateLog[]): void {
+function writeLogs(logs: SlateLog[], key: string): void {
   if (typeof window === "undefined") return;
-  localStorage.setItem(KEY, JSON.stringify(logs));
+  localStorage.setItem(key, JSON.stringify(logs));
 }
 
-export function saveLog(input: SlateInput, plan: SlatePlan): void {
+export function saveLog(input: SlateInput, plan: SlatePlan, key = REAL_KEY): void {
   const entry: SlateLog = {
     id: crypto.randomUUID(),
     timestamp: Date.now(),
     input,
     plan,
   };
-  writeLogs([entry, ...getLogs()]);
+  writeLogs([entry, ...getLogs(key)], key);
 }
 
-export function deleteLog(id: string): void {
-  writeLogs(getLogs().filter((l) => l.id !== id));
+export function deleteLog(id: string, key = REAL_KEY): void {
+  writeLogs(getLogs(key).filter((l) => l.id !== id), key);
 }
 
-export function clearLogs(): void {
-  writeLogs([]);
+export function clearLogs(key = REAL_KEY): void {
+  writeLogs([], key);
 }
 
-export function exportLogs(): string {
-  return JSON.stringify(getLogs(), null, 2);
+export function exportLogs(key = REAL_KEY): string {
+  return JSON.stringify(getLogs(key), null, 2);
 }
 
-export function importLogs(json: string): void {
+export function importLogs(json: string, key = REAL_KEY): void {
   let parsed: unknown;
   try {
     parsed = JSON.parse(json);
@@ -58,5 +59,5 @@ export function importLogs(json: string): void {
       throw new Error("Invalid log entry shape.");
     }
   }
-  writeLogs(parsed as SlateLog[]);
+  writeLogs(parsed as SlateLog[], key);
 }

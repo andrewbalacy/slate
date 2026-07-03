@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { generateSlatePlan } from "@/lib/slateEngine";
 import type { SlatePlan, CognitiveLoad, YesNo, TrainingToday, SlateInput } from "@/types/slate";
-import { saveLog } from "@/lib/slateStorage";
+import { saveLog, DEMO_KEY } from "@/lib/slateStorage";
+import { isDemoUrl } from "@/lib/demoMode";
 import { useToast } from "@/components/shell/ToastProvider";
 import { DailyExecutionForm, type DailyFormState } from "@/components/daily/DailyExecutionForm";
 import { GeneratedPlan } from "@/components/daily/GeneratedPlan";
@@ -57,7 +58,7 @@ export default function DailyExecution() {
 
   function handleSave() {
     if (!lastInput || !plan) return;
-    saveLog(lastInput, plan);
+    saveLog(lastInput, plan, isDemoUrl() ? DEMO_KEY : undefined);
     setSaved(true);
     toast("Execution memory updated.");
   }
