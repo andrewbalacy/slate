@@ -31,7 +31,7 @@ export default function Home() {
   const [logs, setLogs] = useState<SlateLog[]>([]);
   const [focusData, setFocusData] = useState<FocusData | null>(null);
   const { toast } = useToast();
-  const { storageKey } = useDemoMode();
+  const { isDemo, storageKey } = useDemoMode();
 
   useEffect(() => {
     const t1 = setTimeout(() => setPhase(1), 80);
@@ -93,7 +93,7 @@ export default function Home() {
 
           {/* Card stack */}
           <div className="flex flex-col gap-4 w-full" style={fade(phase, 3, 0.1)}>
-            <QuickActions />
+            <QuickActions isDemo={isDemo} />
             <NextAction log={logs[0] ?? null} onFocusMode={handleFocusMode} />
           </div>
 

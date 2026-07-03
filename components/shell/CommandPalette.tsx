@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDemoMode } from "@/lib/useDemoMode";
 
 const commands = [
   { label: "Daily Execution", desc: "Generate today's plan",           href: "/daily" },
@@ -16,6 +17,7 @@ export default function CommandPalette() {
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const { isDemo } = useDemoMode();
 
   const filtered = useMemo(
     () => commands.filter(
@@ -50,7 +52,8 @@ export default function CommandPalette() {
 
   function navigate(href: string) {
     setOpen(false);
-    router.push(href);
+    const dest = isDemo && href !== "/" ? `${href}?demo=true` : isDemo ? "/?demo=true" : href;
+    router.push(dest);
   }
 
   function onKeyDown(e: React.KeyboardEvent) {

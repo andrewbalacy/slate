@@ -115,7 +115,7 @@ const collecting = (
 
 export default function Logs() {
   const [logs, setLogs] = useState<SlateLog[]>([]);
-  const { storageKey } = useDemoMode();
+  const { isDemo, storageKey } = useDemoMode();
 
   useEffect(() => {
     setLogs(getLogs(storageKey));
@@ -145,7 +145,7 @@ export default function Logs() {
       />
 
       <Link
-        href="/"
+        href={isDemo ? "/?demo=true" : "/"}
         className="relative z-10 text-sm font-semibold tracking-tight text-white/40 hover:text-white/70 transition-colors duration-200 w-fit"
       >
         slate.
@@ -410,7 +410,7 @@ export default function Logs() {
         </div>
 
         <Link
-          href="/"
+          href={isDemo ? "/?demo=true" : "/"}
           className="text-xs text-white/22 hover:text-white/50 transition-colors duration-200 tracking-wide"
         >
           ← back

@@ -34,7 +34,7 @@ export default function DailyExecution() {
   }, []);
 
   const { toast } = useToast();
-  const { storageKey } = useDemoMode();
+  const { isDemo, storageKey } = useDemoMode();
   const [plan, setPlan] = useState<SlatePlan | null>(null);
   const [lastInput, setLastInput] = useState<SlateInput | null>(null);
   const [saved, setSaved] = useState(false);
@@ -71,7 +71,7 @@ export default function DailyExecution() {
         background: "radial-gradient(ellipse 70% 55% at 50% 20%, rgba(255,255,255,0.032) 0%, transparent 70%)",
       }} />
 
-      <Link href="/" className="relative z-10 text-sm font-semibold tracking-tight text-white/40 hover:text-white/70 transition-colors duration-200 w-fit">
+      <Link href={isDemo ? "/?demo=true" : "/"} className="relative z-10 text-sm font-semibold tracking-tight text-white/40 hover:text-white/70 transition-colors duration-200 w-fit">
         slate.
       </Link>
 
@@ -102,7 +102,7 @@ export default function DailyExecution() {
           />
         )}
 
-        <Link href="/" className="text-xs text-white/22 hover:text-white/50 transition-colors duration-200 tracking-wide">
+        <Link href={isDemo ? "/?demo=true" : "/"} className="text-xs text-white/22 hover:text-white/50 transition-colors duration-200 tracking-wide">
           ← back
         </Link>
       </div>

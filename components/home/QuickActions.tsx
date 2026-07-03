@@ -7,7 +7,8 @@ const quickActions = [
   { href: "/architecture", label: "Architecture" },
 ];
 
-export default function QuickActions() {
+export default function QuickActions({ isDemo }: { isDemo?: boolean }) {
+  const suffix = isDemo ? "?demo=true" : "";
   return (
     <div
       className="noise relative w-full rounded-2xl border border-white/[0.08] overflow-hidden"
@@ -19,7 +20,7 @@ export default function QuickActions() {
       {quickActions.map((action) => (
         <Link
           key={action.href}
-          href={action.href}
+          href={`${action.href}${suffix}`}
           className="cmd-module group relative flex items-center justify-between px-6 py-3.5 border-b border-white/[0.05] last:border-b-0"
         >
           <span className="cmd-edge absolute left-0 top-1/2 -translate-y-1/2 w-px h-0 bg-white/35 transition-all duration-150 group-hover:h-6" />
