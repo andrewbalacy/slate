@@ -71,12 +71,14 @@ export function DailyExecutionForm({
                 type="button"
                 onClick={() => onChange({ day: opt.value })}
                 aria-pressed={active}
-                className="flex-1 py-2 text-[11px] font-medium tracking-wide transition-all duration-150"
+                className={`flex-1 py-2 text-[11px] font-medium tracking-wide transition-all duration-150 ${
+                  !active ? "text-white/25 hover:text-white/45 hover:bg-white/[0.04] active:bg-white/[0.02]" : ""
+                }`}
                 style={{
-                  background: active ? "linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.06) 100%)" : "transparent",
-                  color: active ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.25)",
+                  background: active ? "linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.06) 100%)" : undefined,
+                  color: active ? "rgba(255,255,255,0.88)" : undefined,
                   borderRight: i < DAY_OPTIONS.length - 1 ? "1px solid rgba(255,255,255,0.09)" : "none",
-                  boxShadow: active ? "0 1px 0 rgba(255,255,255,0.06) inset" : "none",
+                  boxShadow: active ? "0 1px 0 rgba(255,255,255,0.06) inset" : undefined,
                 }}
               >
                 {opt.label}

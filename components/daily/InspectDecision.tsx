@@ -16,6 +16,7 @@ export function InspectDecision({ input }: { input: SlateInput }) {
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
         className="w-full px-7 py-5 flex items-center justify-between group"
       >
         <div className="flex flex-col items-start gap-1">

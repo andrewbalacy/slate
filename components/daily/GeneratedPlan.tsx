@@ -49,11 +49,11 @@ export function GeneratedPlan({ plan, input, saved, onSave }: {
         type="button"
         onClick={onSave}
         disabled={saved}
-        className="w-full py-3 border border-white/[0.09] rounded-xl text-sm font-medium tracking-wide transition-all duration-150 disabled:cursor-default"
-        style={{
-          color: saved ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.5)",
-          background: saved ? "rgba(255,255,255,0.02)" : "transparent",
-        }}
+        className={`w-full py-3 border rounded-xl text-sm font-medium tracking-wide transition-all duration-150 ${
+          saved
+            ? "border-white/[0.05] text-white/25 bg-white/[0.02] cursor-default"
+            : "border-white/[0.09] text-white/50 hover:border-white/[0.18] hover:bg-white/[0.03] hover:text-white/70"
+        }`}
       >
         {saved ? "log saved" : "save today's log"}
       </button>

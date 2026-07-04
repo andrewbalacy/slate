@@ -79,6 +79,7 @@ export default function Architecture() {
               <button
                 type="button"
                 onClick={() => setOpen(open === i ? null : i)}
+                aria-expanded={open === i}
                 className="w-full px-8 py-5 flex items-center justify-between text-left group hover:bg-white/[0.02] transition-colors duration-150"
               >
                 <span className="text-sm font-medium text-white/75 group-hover:text-white/90 transition-colors duration-150 tracking-tight">
