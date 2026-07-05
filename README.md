@@ -1,12 +1,13 @@
 # slate.
 
-**Adaptive Execution Intelligence Platform**
+**Fatigue-aware execution operating system**
 
-🔗 **Live Demo:** https://slate-xi-vert.vercel.app
+🔗 **[Try the interactive demo →](https://slate-xi-vert.vercel.app/?demo=true)**
+No sign-up required. Demo mode loads with seeded sample data so every feature — analytics, execution health, pattern detection — is immediately visible.
 
 > Capacity → Rules → Execution
 
-A capacity-aware decision-support platform that helps people determine what they realistically have the capacity to execute, rather than simply tracking tasks.
+A capacity-aware execution system that determines what you can realistically accomplish given your current energy, cognitive load, and constraints — rather than simply tracking tasks.
 
 <!-- Place hero screenshot at: docs/images/dashboard.png -->
 <p align="center">

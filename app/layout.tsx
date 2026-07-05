@@ -18,9 +18,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "slate.",
-  description: "Fatigue-aware execution operating system",
+  description: "Plan your day around real capacity. Slate maps your energy, cognitive load, and constraints to an adaptive execution plan.",
+  openGraph: {
+    title: "slate.",
+    description: "Plan your day around real capacity. Slate maps your energy, cognitive load, and constraints to an adaptive execution plan.",
+    url: "https://slate-xi-vert.vercel.app",
+    siteName: "slate.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
