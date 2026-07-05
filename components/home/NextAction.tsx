@@ -13,6 +13,13 @@ const NEXT_ACTION_COPY: Record<string, string> = {
   "Recovery":       "Reduce load. Prepare for tomorrow.",
 };
 
+const hoveredStyle = {
+  ...panel,
+  boxShadow: "0 1px 0 rgba(255,255,255,0.08) inset, 0 20px 48px rgba(0,0,0,0.5)",
+  borderColor: "rgba(255,255,255,0.14)",
+  transform: "translateY(-1px)",
+};
+
 const EFFORT_MAP: Record<string, string> = {
   "Deep Work":     "High",
   "Standard Plan": "Moderate",
@@ -73,14 +80,7 @@ const NextAction = memo(function NextAction({ log, onFocusMode }: Props) {
       className="noise relative w-full rounded-2xl border border-white/[0.08] overflow-hidden transition-all duration-200 cursor-default"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{
-        ...panel,
-        ...(hovered && {
-          boxShadow: "0 1px 0 rgba(255,255,255,0.08) inset, 0 20px 48px rgba(0,0,0,0.5)",
-          borderColor: "rgba(255,255,255,0.14)",
-          transform: "translateY(-1px)",
-        }),
-      }}
+      style={hovered ? hoveredStyle : panel}
     >
       <div className="px-6 py-3.5 border-b border-white/[0.06]">
         <p className="text-[10px] font-medium tracking-[0.18em] uppercase text-white/22">next action</p>

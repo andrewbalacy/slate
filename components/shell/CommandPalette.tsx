@@ -29,10 +29,6 @@ export default function CommandPalette() {
   );
 
   useEffect(() => {
-    setActive(0);
-  }, [query]);
-
-  useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
@@ -92,7 +88,7 @@ export default function CommandPalette() {
             type="text"
             placeholder="search commands…"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setActive(0); }}
             onKeyDown={onKeyDown}
             className="flex-1 bg-transparent text-sm text-white/80 placeholder:text-white/20 focus:outline-none"
           />

@@ -23,13 +23,11 @@ function EnergyTrend({ logs }: { logs: SlateLog[] }) {
 
   const W = 320;
   const H = 80;
-  const PAD_X = 0;
   const PAD_Y = 6;
-  const plotW = W - PAD_X * 2;
   const plotH = H - PAD_Y * 2;
 
   const points = recent.map((l, i) => {
-    const x = PAD_X + (i / (recent.length - 1)) * plotW;
+    const x = (i / (recent.length - 1)) * W;
     const y = PAD_Y + plotH - ((l.input.energy - 1) / 9) * plotH;
     return { x, y, energy: l.input.energy, date: l.input.date };
   });
@@ -94,18 +92,19 @@ function EnergyTrend({ logs }: { logs: SlateLog[] }) {
 
 function computeReview(logs: SlateLog[]) {
   if (!logs.length) return null;
-
   const avgEnergy = logs.reduce((s, l) => s + l.input.energy, 0) / logs.length;
   const workDays = logs.filter(l => l.input.workToday === "yes").length;
   const trainingDays = logs.filter(l => l.input.trainingToday === "yes").length;
-
-  const constraints = logs.map(l => l.input.constraint).filter(Boolean) as string[];
   const freq: Record<string, number> = {};
-  for (const c of constraints) freq[c] = (freq[c] ?? 0) + 1;
+  for (const l of logs) if (l.input.constraint) freq[l.input.constraint] = (freq[l.input.constraint] ?? 0) + 1;
   const topConstraint = Object.entries(freq).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "—";
-
   return { avgEnergy, workDays, trainingDays, topConstraint };
 }
+
+const panelStyle = {
+  background: "linear-gradient(160deg, rgba(255,255,255,0.033) 0%, rgba(255,255,255,0.013) 100%)",
+  boxShadow: "0 1px 0 rgba(255,255,255,0.06) inset, 0 24px 48px rgba(0,0,0,0.4)",
+};
 
 const collecting = (
   <div className="px-6 py-5">
@@ -126,11 +125,6 @@ export default function Logs() {
   const recoveryTrend = computeRecoveryTrend(logs);
   const recInsights = computeRecommendationInsights(logs);
   const patterns = detectPatterns(logs);
-
-  const panelStyle = {
-    background: "linear-gradient(160deg, rgba(255,255,255,0.033) 0%, rgba(255,255,255,0.013) 100%)",
-    boxShadow: "0 1px 0 rgba(255,255,255,0.06) inset, 0 24px 48px rgba(0,0,0,0.4)",
-  };
 
   return (
     <main className="relative min-h-screen bg-[#080808] text-white px-6 py-8 flex flex-col overflow-hidden">
@@ -229,8 +223,8 @@ export default function Logs() {
                   <p className="text-xs text-white/35 leading-relaxed">{healthScore.explanation}</p>
                 </div>
                 <div className="px-6 py-4 flex flex-col gap-2">
-                  {healthScore.factors.map((f, i) => (
-                    <p key={i} className="text-[9px] font-mono text-white/25">· {f}</p>
+                  {healthScore.factors.map((f) => (
+                    <p key={f} className="text-[9px] font-mono text-white/25">· {f}</p>
                   ))}
                 </div>
               </>
@@ -262,8 +256,8 @@ export default function Logs() {
                   <p className="text-xs text-white/35 leading-relaxed">{recoveryTrend.explanation}</p>
                 </div>
                 <div className="px-6 py-4 flex flex-col gap-2">
-                  {recoveryTrend.factors.map((f, i) => (
-                    <p key={i} className="text-[9px] font-mono text-white/25">· {f}</p>
+                  {recoveryTrend.factors.map((f) => (
+                    <p key={f} className="text-[9px] font-mono text-white/25">· {f}</p>
                   ))}
                 </div>
               </>
@@ -322,8 +316,8 @@ export default function Logs() {
             </div>
             {patterns.length > 0 ? (
               <div className="flex flex-col divide-y divide-white/[0.05]">
-                {patterns.map((pattern, i) => (
-                  <div key={i} className="px-6 py-5 flex flex-col gap-3">
+                {patterns.map((pattern) => (
+                  <div key={pattern.title} className="px-6 py-5 flex flex-col gap-3">
                     <div className="flex flex-col gap-1">
                       <p className="text-[9px] font-medium tracking-[0.16em] uppercase text-white/28">
                         {pattern.title}

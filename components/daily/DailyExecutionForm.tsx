@@ -30,6 +30,23 @@ const DAY_OPTIONS = [
   { label: "Sun", value: "sunday" },
 ];
 
+const COG_LOAD_OPTIONS: { label: string; value: CognitiveLoad }[] = [
+  { label: "Low",    value: "low" },
+  { label: "Medium", value: "medium" },
+  { label: "High",   value: "high" },
+];
+
+const WORK_TODAY_OPTIONS: { label: string; value: YesNo }[] = [
+  { label: "Yes", value: "yes" },
+  { label: "No",  value: "no" },
+];
+
+const TRAINING_OPTIONS: { label: string; value: TrainingToday }[] = [
+  { label: "Yes",  value: "yes" },
+  { label: "No",   value: "no" },
+  { label: "Auto", value: "auto" },
+];
+
 export function DailyExecutionForm({
   form,
   onChange,
@@ -102,11 +119,7 @@ export function DailyExecutionForm({
         <span id="cog-label" className={labelClass}>cognitive load</span>
         <SegmentedControl<CognitiveLoad>
           id="cog-label"
-          options={[
-            { label: "Low",    value: "low" },
-            { label: "Medium", value: "medium" },
-            { label: "High",   value: "high" },
-          ]}
+          options={COG_LOAD_OPTIONS}
           value={form.cognitiveLoad}
           onChange={v => onChange({ cognitiveLoad: v })}
         />
@@ -117,10 +130,7 @@ export function DailyExecutionForm({
         <span id="work-label" className={labelClass}>work today</span>
         <SegmentedControl<YesNo>
           id="work-label"
-          options={[
-            { label: "Yes", value: "yes" },
-            { label: "No",  value: "no" },
-          ]}
+          options={WORK_TODAY_OPTIONS}
           value={form.workToday}
           onChange={v => onChange({ workToday: v })}
         />
@@ -131,11 +141,7 @@ export function DailyExecutionForm({
         <span id="train-label" className={labelClass}>training today</span>
         <SegmentedControl<TrainingToday>
           id="train-label"
-          options={[
-            { label: "Yes",  value: "yes" },
-            { label: "No",   value: "no" },
-            { label: "Auto", value: "auto" },
-          ]}
+          options={TRAINING_OPTIONS}
           value={form.trainingToday}
           onChange={v => onChange({ trainingToday: v })}
         />
