@@ -142,7 +142,7 @@ export function InspectDecision({ input }: { input: SlateInput }) {
               <span className="text-sm font-semibold font-mono text-white/55 shrink-0">{data.confidence}%</span>
             </div>
             <p className="text-[10px] text-white/22 leading-relaxed">
-              Confidence reflects the completeness and consistency of today's inputs.
+              Confidence reflects the completeness and consistency of today&apos;s inputs.
             </p>
           </section>
 

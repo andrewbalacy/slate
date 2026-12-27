@@ -15,7 +15,10 @@ export function useToast() {
 const ToastItem = memo(function ToastItem({ message, onDone }: { message: string; onDone: () => void }) {
   const [visible, setVisible] = useState(true);
   const onDoneRef = useRef(onDone);
-  onDoneRef.current = onDone;
+
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
 
   useEffect(() => {
     const t1 = setTimeout(() => setVisible(false), 2600);

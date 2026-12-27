@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { getLogs } from "@/lib/slateStorage";
+import { useLogs } from "@/lib/useLogs";
 import { useDemoMode } from "@/lib/useDemoMode";
-import type { SlateLog } from "@/types/logs";
 import { useToast } from "@/components/shell/ToastProvider";
 import FocusMode, { type FocusData } from "@/components/shell/FocusMode";
 import { deriveSystemState, computeInsights } from "@/components/home/helpers";
@@ -28,10 +27,10 @@ function fade(phase: number, threshold: number, delay = 0) {
 
 export default function Home() {
   const [phase, setPhase] = useState(0);
-  const [logs, setLogs] = useState<SlateLog[]>([]);
   const [focusData, setFocusData] = useState<FocusData | null>(null);
   const { toast } = useToast();
   const { isDemo, storageKey } = useDemoMode();
+  const logs = useLogs(storageKey);
 
   useEffect(() => {
     const t1 = setTimeout(() => setPhase(1), 80);
@@ -39,10 +38,6 @@ export default function Home() {
     const t3 = setTimeout(() => setPhase(3), 900);
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
   }, []);
-
-  useEffect(() => {
-    setLogs(getLogs(storageKey));
-  }, [storageKey]);
 
   const insights = useMemo(() => computeInsights(logs), [logs]);
   const healthScore = useMemo(() => computeHealthScore(logs), [logs]);

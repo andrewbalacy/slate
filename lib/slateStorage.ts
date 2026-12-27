@@ -4,13 +4,25 @@ import type { SlateLog } from "@/types/logs";
 export const REAL_KEY = "slate_logs";
 export const DEMO_KEY = "slate-demo-logs";
 
-export function getLogs(key = REAL_KEY): SlateLog[] {
-  if (typeof window === "undefined") return [];
+export function readRawLogs(key = REAL_KEY): string | null {
+  if (typeof window === "undefined") return null;
   try {
-    return JSON.parse(localStorage.getItem(key) ?? "[]") as SlateLog[];
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function parseLogs(raw: string | null): SlateLog[] {
+  try {
+    return JSON.parse(raw ?? "[]") as SlateLog[];
   } catch {
     return [];
   }
+}
+
+export function getLogs(key = REAL_KEY): SlateLog[] {
+  return parseLogs(readRawLogs(key));
 }
 
 function writeLogs(logs: SlateLog[], key: string): void {
