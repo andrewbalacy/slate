@@ -1,37 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { generateSlatePlan } from "@/lib/slateEngine";
 import type { SlatePlan, CognitiveLoad, YesNo, TrainingToday, SlateInput } from "@/types/slate";
 import { saveLog } from "@/lib/slateStorage";
 import { useDemoMode } from "@/lib/useDemoMode";
+import { useHydrated } from "@/lib/useHydrated";
 import { useToast } from "@/components/shell/ToastProvider";
 import { DailyExecutionForm, type DailyFormState } from "@/components/daily/DailyExecutionForm";
 import { GeneratedPlan } from "@/components/daily/GeneratedPlan";
 
-export default function DailyExecution() {
-  const [form, setForm] = useState<DailyFormState>({
-    date: "",
-    day: "",
-    energy: null,
-    cognitiveLoad: "",
-    workToday: "",
-    constraint: "",
-    trainingToday: "",
-  });
+const EMPTY_FORM: DailyFormState = {
+  date: "",
+  day: "",
+  energy: null,
+  cognitiveLoad: "",
+  workToday: "",
+  constraint: "",
+  trainingToday: "",
+};
 
-  useEffect(() => {
-    const days = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
-    const now = new Date();
-    const dateStr = now.toISOString().slice(0, 10);
-    const dayStr = days[now.getDay()];
-    setForm(f => ({
-      ...f,
-      date: f.date || dateStr,
-      day: f.day || dayStr,
-    }));
-  }, []);
+function getToday() {
+  const days = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+  const now = new Date();
+  return { date: now.toISOString().slice(0, 10), day: days[now.getDay()] };
+}
+
+export default function DailyExecution() {
+  // Today's date is only known in the browser, so it fills in after hydration.
+  // Edits are kept separately and always win over the defaults.
+  const hydrated = useHydrated();
+  const today = useMemo(() => (hydrated ? getToday() : null), [hydrated]);
+  const [edits, setEdits] = useState<Partial<DailyFormState>>({});
+  const form: DailyFormState = { ...EMPTY_FORM, ...today, ...edits };
 
   const { toast } = useToast();
   const { isDemo, storageKey } = useDemoMode();
@@ -88,7 +90,7 @@ export default function DailyExecution() {
 
         <DailyExecutionForm
           form={form}
-          onChange={updates => setForm(f => ({ ...f, ...updates }))}
+          onChange={updates => setEdits(e => ({ ...e, ...updates }))}
           onGenerate={handleGenerate}
         />
 

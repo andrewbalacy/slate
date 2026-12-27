@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { getLogs } from "@/lib/slateStorage";
+import { useLogs } from "@/lib/useLogs";
 import { useDemoMode } from "@/lib/useDemoMode";
 import type { SlateLog } from "@/types/logs";
 import { computeRecommendationInsights } from "@/lib/recommendations";
@@ -113,12 +112,8 @@ const collecting = (
 );
 
 export default function Logs() {
-  const [logs, setLogs] = useState<SlateLog[]>([]);
   const { isDemo, storageKey } = useDemoMode();
-
-  useEffect(() => {
-    setLogs(getLogs(storageKey));
-  }, [storageKey]);
+  const logs = useLogs(storageKey);
 
   const review = computeReview(logs);
   const healthScore = computeHealthScore(logs);

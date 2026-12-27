@@ -11,11 +11,11 @@ export type FocusData = {
 
 // Isolated so only the clock text rerenders each second, not the whole overlay
 function useElapsed() {
-  const start = useRef(Date.now());
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setElapsed(Date.now() - start.current), 1000);
+    const start = Date.now();
+    const id = setInterval(() => setElapsed(Date.now() - start), 1000);
     return () => clearInterval(id);
   }, []);
 
@@ -45,7 +45,10 @@ type Props = FocusData & { onExit: () => void };
 const FocusMode = memo(function FocusMode({ objective, recommendation, effort, shutdown, onExit }: Props) {
   const [visible, setVisible] = useState(false);
   const onExitRef = useRef(onExit);
-  onExitRef.current = onExit;
+
+  useEffect(() => {
+    onExitRef.current = onExit;
+  }, [onExit]);
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 16);
